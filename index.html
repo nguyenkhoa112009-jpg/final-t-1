@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổ 1 - Kỉ Niệm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #fcfaf6;
+      --dot-color: #ebe6dd;
+      --card-bg: #ffffff;
+      --text-main: #23201e;
+      --text-muted: #7c7772;
+      --border-soft: #f1ede6;
+      --shadow-card: 0 10px 28px rgba(35, 32, 30, 0.045);
+      --shadow-hover: 0 14px 34px rgba(35, 32, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 56px 20px 96px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background-color: #fff3c4;
+      color: #b7791f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.5vw, 44px);
+      font-weight: 800;
+      color: #1f1c1a;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .group-photo-card {
+      max-width: 780px;
+      margin: 0 auto 32px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .group-photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .quote-card {
+      max-width: 780px;
+      margin: 0 auto 64px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 34px 44px 38px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quote-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 26px;
+      border-radius: 8px;
+      background-color: #fff3c4;
+      color: #d69e2e;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .quote-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: #221f1d;
+      margin-bottom: 12px;
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-size: 14.5px;
+      color: #6f6a65;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .members-heading {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #221f1d;
+      margin-bottom: 32px;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 12px 12px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.06;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #f3efe8;
+      margin-bottom: 14px;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #3a3532;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .member-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .tag-amber {
+      background-color: #fff3d6;
+      color: #b7791f;
+    }
+    .tag-mint {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+    .tag-rose {
+      background-color: #ffe4e6;
+      color: #be123c;
+    }
+    .tag-sky {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+    .tag-teal {
+      background-color: #d1fae5;
+      color: #047857;
+    }
+    .tag-pink {
+      background-color: #fce7f3;
+      color: #be185d;
+    }
+    .tag-indigo {
+      background-color: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .member-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #221f1d;
+      margin-bottom: 6px;
+    }
+
+    .member-quote {
+      font-style: italic;
+      font-size: 12.5px;
+      color: #7c7772;
+      line-height: 1.5;
+      padding: 0 4px;
+    }
+
+    @media (max-width: 960px) {
+      .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 36px 14px 64px;
+      }
+      .quote-card {
+        padding: 26px 20px 30px;
+      }
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero-header">
+      <div class="pill-badge">THANH XUÂN RỰC RỠ</div>
+      <h1 class="hero-title">Tổ 1 - KỈ NIỆM</h1>
+      <p class="hero-subtitle">12 mảnh ghép, 12 cá tính khác biệt nhưng luôn chung một nhịp đập.</p>
+    </header>
+
+    <section class="group-photo-card" aria-label="Ảnh tập thể Tổ 1">
+      <img src="ảnh tổ 1.jpg" alt="Ảnh tập thể Tổ 1" />
+    </section>
+
+    <section class="quote-card" aria-label="Đôi Lời Nhắn Nhủ">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <h2 class="quote-heading">Đôi Lời Nhắn Nhủ</h2>
+      <p class="quote-text">
+        Cảm ơn tất cả chúng ta vì đã cùng nhau đi qua những ngày tháng đáng nhớ nhất. Dù sau này mỗi người một phương trời, chúc cho 12 thành viên của tổ mình luôn giữ mãi nụ cười rạng rỡ, vững bước trên con đường đã chọn và đạt được mọi ước mơ nhé!
+      </p>
+    </section>
+
+    <section aria-label="12 Thành Viên Của Tổ">
+      <h2 class="members-heading">12 Thành Viên Của Tổ</h2>
+
+      <div class="members-grid">
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#1</span>
+            <img src="ngân.jpg" alt="Bảo Ngân" />
+          </div>
+          <span class="member-tag tag-amber">Wibu tri thức</span>
+          <h3 class="member-name">Bảo Ngân</h3>
+          <p class="member-quote">“Hỏi bài thì tìm nhỏ này”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#2</span>
+            <img src="Giang.jpeg" alt="Giang" />
+          </div>
+          <span class="member-tag tag-mint">ielts 9.</span>
+          <h3 class="member-name">Giang</h3>
+          <p class="member-quote">“ghẹo thk kế bên vui vl”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#3</span>
+            <img src="an.jpg" alt="Ankira phan" />
+          </div>
+          <span class="member-tag tag-rose">Thủ quỹ đa tài</span>
+          <h3 class="member-name">Ankira phan</h3>
+          <p class="member-quote">“Đến lớp pha trò là giỏi”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#4</span>
+            <img src="bảo.png" alt="Bảo" />
+          </div>
+          <span class="member-tag tag-mint">Cây hài 2</span>
+          <h3 class="member-name">Bảo</h3>
+          <p class="member-quote">“ơi bạn ơi đừng ngủ nữa”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#5</span>
+            <img src="Nhi.png" alt="Nhi" />
+          </div>
+          <span class="member-tag tag-amber">Đa tài vcl</span>
+          <h3 class="member-name">Nhi</h3>
+          <p class="member-quote">“Bù trừ cho nhỏ kế bên, giao diện phản diện”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#6</span>
+            <img src="thảo.jpg" alt="Thảo" />
+          </div>
+          <span class="member-tag tag-mint">Vibe lành tính</span>
+          <h3 class="member-name">Thảo</h3>
+          <p class="member-quote">“tao tưởng thảo không biết dùng điện thoại”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#7</span>
+            <img src="Trúc ngân.png" alt="Trúc Ngân" />
+          </div>
+          <span class="member-tag tag-rose">Xiao</span>
+          <h3 class="member-name">Trúc Ngân</h3>
+          <p class="member-quote">“người chơi hệ tâm linh”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#8</span>
+            <img src="khoa.jpg" alt="Khoa" />
+          </div>
+          <span class="member-tag tag-teal">Boss của lớp nhưng là đàn em của Thy</span>
+          <h3 class="member-name">Khoa</h3>
+          <p class="member-quote">“sống chill chill qua ngày mà đời đưa đẩy hai nhiều nhiệm vụ”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#9</span>
+            <img src="Khuê.jpeg" alt="Khuê" />
+          </div>
+          <span class="member-tag tag-sky">nhiếp ảnh gia</span>
+          <h3 class="member-name">Khuê</h3>
+          <p class="member-quote">“bạn thân kiêm sp cho sếp”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#10</span>
+            <img src="thy.jpg" alt="Thy" />
+          </div>
+          <span class="member-tag tag-pink">Trùm cuối của tổ</span>
+          <h3 class="member-name">Thy</h3>
+          <p class="member-quote">“mất sếp như mất phương hướng”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#11</span>
+            <img src="minh anh.jpg" alt="Minh Anh" />
+          </div>
+          <span class="member-tag tag-rose">Giọng ca vàng</span>
+          <h3 class="member-name">Minh Anh</h3>
+          <p class="member-quote">“chỗ nào có karaoke thì chỗ đó có Manh”</p>
+        </article>
+
+        <article class="member-card">
+          <div class="avatar-box">
+            <span class="rank-badge">#12</span>
+            <img src="phát.png" alt="Phát" />
+          </div>
+          <span class="member-tag tag-indigo">hiền lành ít nói</span>
+          <h3 class="member-name">Phát</h3>
+          <p class="member-quote">“Hẹn gặp lại nhau ở đỉnh cao thành công”</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
